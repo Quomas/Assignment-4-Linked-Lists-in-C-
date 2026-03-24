@@ -2,7 +2,7 @@
 the front which would be a constant number of moves every time. The average case for 
 the addAt method would be O(n) because a while loop is used to find where about halfway 
 through the loop is. Finally, the worst case for the addAt method would also be O(n) 
-because the method would have to travers the whole list until it got to the end.
+because the method would have to traverse the whole list until it got to the end.
 
 9. I can see a way to make the method addLast easier by adding a tail pointer. 
 This way the addLast method could run at O(1) complexity.
