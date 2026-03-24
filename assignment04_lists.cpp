@@ -1,7 +1,7 @@
 /*************************************************************************
 * Programming Assignment 4 for CSCI 271-001 Spring 2026
 *
-* Author: William Klement (REPLACE THIS WITH YOUR OWN NAME)
+* Author: Tommy Quinlan
 * OS: Ubuntu Debian Linux 21.1
 * Compiler: g++
 * Date: March 9, 2026
@@ -39,11 +39,10 @@ template <typename T> class Node{
     ~Node(){
       // call destructors for the rest of the list
 
-/********************************************************************************
-        // replace the following line with your code!!!!!
-*********************************************************************************/
-      cout<<"    ~Node(): you need to write this method <-------------"<<endl;
-
+      if (this->next != NULL) {
+        delete this->next;
+        this->next = NULL;
+      }
       // DO NOT REMOVE THE NEXT LINE: keep at end of your destructor method!!
       DN += 1;  // keep track of deallocations
     }
@@ -62,11 +61,10 @@ template <typename T> class List{
       // destroy the list by destroying the nodes
       ~List(){
 
-/********************************************************************************
-        // replace the following line with your code!!!!!
-*********************************************************************************/
-        cout<<"    ~List(): you need to write this method <-------------"<<endl;
-
+        if (this->head != NULL) {
+          delete this->head;
+          this->head = NULL;
+        }
         DN += 1;  // keep track of deallocations
       }
 
@@ -79,10 +77,21 @@ template <typename T> class List{
       // addLast(item) adds an element item of type T at the end of the list
       void addLast(T item){
 
-/********************************************************************************
-        // replace the following line with your code!!!!!
-*********************************************************************************/
-        cout<<"    addLast(item): you need to write this method <-------------"<<endl;
+        Node<T>* newNode = new Node<T>;
+        newNode->element = item;
+        newNode->next = NULL;
+
+        if (this->head == NULL) {
+            this->head = newNode;
+        } else {
+            Node<T>* temp = this->head;
+            while (temp->next != NULL) {
+              temp = temp->next;
+            }
+        temp->next = newNode;
+        }
+
+        cout<<"new node added at back!"<<endl;
 
         // cout<<"new node added at back!"<<endl; // your method MUST use this!
       }
@@ -91,10 +100,13 @@ template <typename T> class List{
       // containing item at the front of the list
       void addFront(T item){
 
-/********************************************************************************
-        // replace the following line with your code!!!!!
-*********************************************************************************/
-        cout<<"    addFront(item): you need to write this method <-------------"<<endl;
+        Node<T>* newNode = new Node<T>;
+        newNode->element = item;
+
+        newNode->next = this->head;
+        this->head = newNode;
+
+        cout<<"new node added at front !"<<endl;
 
         // cout<<"new node added at front !"<<endl; // your method MUST use this!
       }
@@ -179,10 +191,23 @@ template <typename T> class List{
       // removeLast() deletes the last element and its node in the list
       void removeLast(){
 
-/********************************************************************************
-        // replace the following line with your code!!!!!
-*********************************************************************************/
-        cout<<"    removeLast(): you need to write this method <-------------"<<endl;
+        if (this->isEmpty()) {
+          cout<<"The list is empty !"<<endl;
+        }
+        else if (this->head->next == NULL) {
+          delete this->head;
+          this->head = NULL;
+          cout<<"last item removed"<<endl;
+        }
+        else {
+          Node<T>* temp = this->head;
+          while (temp->next->next != NULL) {
+            temp = temp->next;
+          }
+          delete temp->next;
+          temp->next = NULL;
+          cout<<"last item removed"<<endl;
+        }
 
           // cout<<"last item removed"<<endl; // your method MUST use this!
       }
@@ -223,10 +248,17 @@ template <typename T> class List{
       // removeFront() deletes the last element and its node in the list
       void removeFront(){
        
-/********************************************************************************
-        // replace the following line with your code!!!!!
-*********************************************************************************/
-        cout<<"    removeFront(): you need to write this method <-------------"<<endl;
+        if (this->isEmpty()) {
+          cout<<"The list is empty !"<<endl;
+        }
+        else {
+          Node<T>* temp = this->head;
+          this->head = this->head->next;
+          temp->next = NULL;
+          delete temp;
+
+          cout<<"front item removed"<<endl;
+        }
 
           // cout<<"front item removed"<<endl; // your method MUST use this!
 
@@ -236,10 +268,25 @@ template <typename T> class List{
       T getAt(int index){
         T res = -9999;        // initialize the results to invalid element
 
-/********************************************************************************
-        // replace the following line with your code!!!!!
-*********************************************************************************/
-        cout<<"    getAt(): you need to write this method <-------------"<<endl;
+        if (this->isEmpty()) {
+          cout<<"linked list is empty !"<<endl;
+          return res;
+        }
+        else if (index < 0 || index >= this->size()) {
+          cout<<"index out of bound !"<<endl;
+          return res;
+        }
+        else {
+          Node<T>* temp = this->head;
+          int count = 0;
+
+          while (count < index) {
+            temp = temp->next;
+            count++;
+          }
+
+          return temp->element;
+        }
 
         return res;  // return the results -- YOU MUST USE THIS!!!!
       }
